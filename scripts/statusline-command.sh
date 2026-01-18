@@ -15,11 +15,24 @@ worktree=$(basename "$cwd")
 # Get git branch name
 branch=$(git -c core.useBuiltinFSMonitor=false -C "$cwd" rev-parse --abbrev-ref HEAD 2>/dev/null || echo '')
 
-# Get context remaining percentage
-remaining=$(echo "$input" | jq -r '.context_window.remaining_percentage // empty')
-if [ -n "$remaining" ]; then
-  remaining_int=$(printf '%.0f' "$remaining")
-  context="${remaining_int}%"
+# Calculate context remaining percentage (approximating auto-compact threshold)
+CONTEXT_SIZE=$(echo "$input" | jq -r '.context_window.context_window_size // empty')
+CURRENT_TOKENS=$(echo "$input" | jq -r '.context_window.current_usage | (.input_tokens + .cache_creation_input_tokens + .cache_read_input_tokens) // empty')
+
+# Auto-compact buffer (tuned for ~22.5% on 200k context)
+AUTOCOMPACT_BUFFER=45000
+
+if [ -n "$CONTEXT_SIZE" ] && [ -n "$CURRENT_TOKENS" ] && [ "$CONTEXT_SIZE" -gt 0 ]; then
+  USABLE_SIZE=$(( CONTEXT_SIZE - AUTOCOMPACT_BUFFER ))
+  if [ "$USABLE_SIZE" -gt 0 ]; then
+    USABLE_REMAINING=$(( USABLE_SIZE - CURRENT_TOKENS ))
+    remaining_int=$(( USABLE_REMAINING * 100 / USABLE_SIZE ))
+    # Cap at 0 if negative
+    [ "$remaining_int" -lt 0 ] && remaining_int=0
+    context="${remaining_int}%"
+  else
+    context="--"
+  fi
 else
   context="--"
 fi
