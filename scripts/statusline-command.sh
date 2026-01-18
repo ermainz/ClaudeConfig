@@ -26,13 +26,24 @@ fi
 
 # ANSI color codes
 BLUE='\033[34m'
+GREEN='\033[32m'
 ORANGE='\033[33m'
+RED='\033[31m'
 RESET='\033[0m'
 
-# Build status line: blue_cwd :worktree (branch) orange_context
+# Determine context color based on remaining percentage
+if [ -n "$remaining_int" ] && [ "$remaining_int" -gt 40 ]; then
+  CONTEXT_COLOR="$GREEN"
+elif [ -n "$remaining_int" ] && [ "$remaining_int" -gt 20 ]; then
+  CONTEXT_COLOR="$ORANGE"
+else
+  CONTEXT_COLOR="$RED"
+fi
+
+# Build status line: blue_cwd :worktree (branch) colored_context
 printf "${BLUE}%s${RESET}" "$display_cwd"
 printf " :%s" "$worktree"
 if [ -n "$branch" ]; then
   printf " (%s)" "$branch"
 fi
-printf " ${ORANGE}%s${RESET}\n" "$context"
+printf " ${CONTEXT_COLOR}%s${RESET}\n" "$context"
