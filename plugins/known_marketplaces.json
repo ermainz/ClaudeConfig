@@ -1,0 +1,18 @@
+{
+  "claude-plugins-official": {
+    "source": {
+      "source": "github",
+      "repo": "anthropics/claude-plugins-official"
+    },
+    "installLocation": "/Users/ermainz/.claude/plugins/marketplaces/claude-plugins-official",
+    "lastUpdated": "2026-01-18T18:06:21.858Z"
+  },
+  "claude-code-plugins": {
+    "source": {
+      "source": "github",
+      "repo": "anthropics/claude-code"
+    },
+    "installLocation": "/Users/ermainz/.claude/plugins/marketplaces/claude-code-plugins",
+    "lastUpdated": "2026-01-18T02:03:55.733Z"
+  }
+}

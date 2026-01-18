@@ -1,0 +1,22 @@
+# Cache and temporary files
+cache/
+paste-cache/
+session-env/
+shell-snapshots/
+
+# Debug and logs
+debug/
+
+# History and telemetry (potentially sensitive)
+history.jsonl
+file-history/
+telemetry/
+statsig/
+stats-cache.json
+
+# Plans and todos (may contain sensitive project info)
+plans/
+todos/
+
+# Project-specific settings (tracked per-project)
+projects/
