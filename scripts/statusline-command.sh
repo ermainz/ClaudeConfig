@@ -7,7 +7,7 @@ input=$(cat)
 cwd=$(echo "$input" | jq -r '.workspace.current_dir')
 
 # Replace home directory with ~
-display_cwd="${cwd/#$HOME/\~}"
+display_cwd="${cwd/#$HOME/~}"
 
 # Get git worktree name (basename of the directory)
 worktree=$(basename "$cwd")
