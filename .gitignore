@@ -17,6 +17,7 @@ stats-cache.json
 # Plugins
 plugins/marketplaces/
 plugins/*-cache.json
+plugins/known_marketplaces.json
 
 # Plans and todos (may contain sensitive project info)
 plans/
