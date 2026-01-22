@@ -14,7 +14,7 @@ When given a plan path:
 - **Read files fully** - never use limit/offset parameters, you need complete context
 - Think deeply about how the pieces fit together
 - Create a todo list to track your progress. If you already have an active todo list, ensure that the remaining todos still match the provided plan.
-- After creating the todo list, stop for the user to review the set of todos. Only start implementation once instructed to continue by the user. 
+- After ensuring that you have an accurate todo list, STOP for the user to review the set of todos. Only start implementation once instructed to continue by the user. 
 
 If no plan path provided, ask for one.
 
