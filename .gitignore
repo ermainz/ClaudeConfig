@@ -18,10 +18,12 @@ stats-cache.json
 plugins/marketplaces/
 plugins/*-cache.json
 plugins/known_marketplaces.json
+plugins/installed_plugins.json
 
 # Plans and todos (may contain sensitive project info)
 plans/
 todos/
+tasks/
 
 # Project-specific settings (tracked per-project)
 projects/

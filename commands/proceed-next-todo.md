@@ -1,1 +1,1 @@
-Proceed with the next todo, then stop and wait for my review.
+Proceed with the next task, then stop and wait for my review.
